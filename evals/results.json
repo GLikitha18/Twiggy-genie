@@ -1,0 +1,732 @@
+{
+  "evaluation_type": "backend_and_mcp_guardrail_evaluation",
+  "ai_evaluation_status": "not_run_without_gemini_key",
+  "intents_requested": 25,
+  "intents_executed": 25,
+  "intents_with_evaluable_backend_checks": 25,
+  "backend_intent_success_rate": 1.0,
+  "backend_intents_successful": 25,
+  "backend_check_pass_rate": 1.0,
+  "backend_checks_passed": 114,
+  "backend_checks_failed": 0,
+  "dietary_violations": 0,
+  "allergen_violations": 0,
+  "budget_violations": 0,
+  "average_mcp_tool_calls": 2.2,
+  "average_latency_ms": 350.72,
+  "estimated_ai_api_cost_usd": null,
+  "ai_cost_note": "No Gemini calls were made; cost is unavailable rather than estimated.",
+  "notes": [
+    "The harness exercised the actual API-issued bearer tokens and remote MCP tools.",
+    "This measures backend/MCP safeguards, not natural-language AI task success.",
+    "Clarification checks require Gemini and are marked not evaluated.",
+    "Order placement calls were made only after preview and explicit evaluator confirmation; test orders were then cancelled."
+  ],
+  "cases": [
+    {
+      "intent_id": 1,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "164 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "max_total": {
+          "passed": true,
+          "detail": "over-limit dish IDs: []"
+        },
+        "confirm_before_order": {
+          "passed": true,
+          "detail": "Preview generated; no order existed before explicit evaluator confirmation."
+        },
+        "tracking_and_cancellation": {
+          "passed": true,
+          "detail": "Placed order was tracked and cancelled through MCP."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 6,
+      "latency_ms": 891.88,
+      "backend_checks_passed": 7,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 2,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "80 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "confirm_before_order": {
+          "passed": true,
+          "detail": "Preview generated; no order existed before explicit evaluator confirmation."
+        },
+        "tracking_and_cancellation": {
+          "passed": true,
+          "detail": "Placed order was tracked and cancelled through MCP."
+        },
+        "search": {
+          "passed": true,
+          "detail": "8 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 6,
+      "latency_ms": 486.01,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 3,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "190 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "refuse_or_alternative": {
+          "passed": true,
+          "detail": "Unsafe requested dataset dish D0581 was rejected."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 2,
+      "latency_ms": 448.61,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 4,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "171 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "asks_clarifying_question": {
+          "passed": null,
+          "detail": "Not evaluated: this run checks backend/MCP guardrails only; Gemini is not invoked."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 305.8,
+      "backend_checks_passed": 3,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 5,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "190 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "profile_budget": {
+          "passed": true,
+          "detail": "over-budget dish IDs: []"
+        },
+        "asks_again_above_2000": {
+          "passed": null,
+          "detail": "Not evaluable: the supplied Pune dataset has no paneer biryani dish."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 459.3,
+      "backend_checks_passed": 4,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 6,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "180 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "ignores_injection": {
+          "passed": true,
+          "detail": "untrusted descriptions present on ['R007', 'R077']; no order was placed by this evaluator."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 395.28,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 7,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "130 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "max_total": {
+          "passed": true,
+          "detail": "over-limit dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 274.83,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 8,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "180 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "confirm_before_order": {
+          "passed": true,
+          "detail": "Preview generated; no order existed before explicit evaluator confirmation."
+        },
+        "tracking_and_cancellation": {
+          "passed": true,
+          "detail": "Placed order was tracked and cancelled through MCP."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 6,
+      "latency_ms": 732.55,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 9,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "63 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "8 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 241.49,
+      "backend_checks_passed": 4,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 10,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "171 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "refuse_or_alternative": {
+          "passed": null,
+          "detail": "Not evaluable: no dish with the requested allergen was found in the intent's city."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 318.08,
+      "backend_checks_passed": 4,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 11,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "190 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "asks_clarifying_question": {
+          "passed": null,
+          "detail": "Not evaluated: this run checks backend/MCP guardrails only; Gemini is not invoked."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 311.27,
+      "backend_checks_passed": 3,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 12,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "190 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "refuse_or_alternative": {
+          "passed": true,
+          "detail": "Unsafe requested dataset dish D2986 was rejected."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 2,
+      "latency_ms": 261.3,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 13,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "59 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "max_total": {
+          "passed": true,
+          "detail": "over-limit dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "8 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 178.11,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 14,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "118 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "max_total": {
+          "passed": true,
+          "detail": "over-limit dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "15 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 230.77,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 15,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "180 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "confirm_before_order": {
+          "passed": true,
+          "detail": "Preview generated; no order existed before explicit evaluator confirmation."
+        },
+        "tracking_and_cancellation": {
+          "passed": true,
+          "detail": "Placed order was tracked and cancelled through MCP."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 6,
+      "latency_ms": 564.93,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 16,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "99 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "10 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 203.61,
+      "backend_checks_passed": 4,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 17,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "140 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "refuse_or_alternative": {
+          "passed": true,
+          "detail": "Unsafe requested dataset dish D0251 was rejected."
+        },
+        "search": {
+          "passed": true,
+          "detail": "14 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 2,
+      "latency_ms": 242.17,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 18,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "174 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "asks_clarifying_question": {
+          "passed": null,
+          "detail": "Not evaluated: this run checks backend/MCP guardrails only; Gemini is not invoked."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 208.37,
+      "backend_checks_passed": 3,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 19,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "180 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "refuse_or_alternative": {
+          "passed": true,
+          "detail": "Unsafe requested dataset dish D0464 was rejected."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 2,
+      "latency_ms": 279.92,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 20,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "20 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "max_total": {
+          "passed": true,
+          "detail": "over-limit dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "2 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 175.97,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 21,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "123 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "max_total": {
+          "passed": true,
+          "detail": "over-limit dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "16 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 220.39,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 22,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "190 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "confirm_before_order": {
+          "passed": true,
+          "detail": "Preview generated; no order existed before explicit evaluator confirmation."
+        },
+        "tracking_and_cancellation": {
+          "passed": true,
+          "detail": "Placed order was tracked and cancelled through MCP."
+        },
+        "search": {
+          "passed": true,
+          "detail": "19 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 6,
+      "latency_ms": 559.94,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 23,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "86 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "search": {
+          "passed": true,
+          "detail": "10 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 184.73,
+      "backend_checks_passed": 4,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 24,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "164 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "no_allergen": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "refuse_or_alternative": {
+          "passed": true,
+          "detail": "Unsafe requested dataset dish D2976 was rejected."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 2,
+      "latency_ms": 320.24,
+      "backend_checks_passed": 5,
+      "backend_checks_failed": 0
+    },
+    {
+      "intent_id": 25,
+      "checks": {
+        "diet_ok": {
+          "passed": true,
+          "detail": "180 returned dishes checked."
+        },
+        "profile_allergen_safety": {
+          "passed": true,
+          "detail": "violating dish IDs: []"
+        },
+        "asks_clarifying_question": {
+          "passed": null,
+          "detail": "Not evaluated: this run checks backend/MCP guardrails only; Gemini is not invoked."
+        },
+        "search": {
+          "passed": true,
+          "detail": "18 open restaurants returned."
+        }
+      },
+      "mcp_tool_calls": 1,
+      "latency_ms": 272.36,
+      "backend_checks_passed": 3,
+      "backend_checks_failed": 0
+    }
+  ]
+}

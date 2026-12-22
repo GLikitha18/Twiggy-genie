@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt && python -m backend.import_dataset
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: twiggy-genie-db
+          property: connectionString
+      - key: TOKEN_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TOKEN_ISSUER_URL
+        value: https://twiggy-genie-api.onrender.com
+      - key: MCP_SERVER_URL
+        value: https://twiggy-genie-mcp.onrender.com/mcp
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CONFIRMATION_TTL_MINUTES
+        value: "5"
+      - key: ORDER_STATUS_INTERVAL_SECONDS
+        value: "30"
+  - type: web
+    name: twiggy-genie-mcp
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m backend.mcp_server
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: twiggy-genie-db
+          property: connectionString
+      - key: TOKEN_SECRET
+        sync: false
+      - key: MCP_HOST
+        value: 0.0.0.0
+      - key: MCP_RESOURCE_URL
+        value: https://twiggy-genie-mcp.onrender.com/mcp
+      - key: TOKEN_ISSUER_URL
+        value: https://twiggy-genie-api.onrender.com
+databases:
+  - name: twiggy-genie-db
+    databaseName: twiggy_genie
+    user: twiggy_genie
