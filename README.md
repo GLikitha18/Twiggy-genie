@@ -190,12 +190,28 @@ The current recorded run is in [evals/results.json](./evals/results.json):
 
 ## Deployment and live links
 
-Deployment is not performed from this workspace: no Vercel, Render, PostgreSQL, or public GitHub credentials/URLs were supplied. [render.yaml](./render.yaml) is a starting blueprint for separate API and MCP services sharing PostgreSQL. Before deploying, configure one shared `TOKEN_SECRET`, database URL, Gemini key, public MCP/API URLs, and the Vercel origin. Set `VITE_API_BASE_URL` before building the frontend. The Vercel project root is `frontend`; use `npm run build` and `dist` as its output directory.
+The project has been pushed to GitHub. Public deployment is not yet completed.
 
-- Frontend live URL: **not deployed**
-- Commerce API live URL: **not deployed**
-- MCP live URL: **not deployed**
-- GitHub repository: **not created**
+The `render.yaml` file provides a starting blueprint for deploying the backend API and MCP server with a shared PostgreSQL database.
+
+Before deployment, configure:
+- A shared `TOKEN_SECRET`
+- PostgreSQL database URL
+- Gemini API key
+- Public API and MCP URLs
+- Vercel frontend origin
+- `VITE_API_BASE_URL` before building the frontend
+
+**Deployment configuration:**
+- Vercel project root: `frontend`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+**Project links:**
+- Frontend live URL: Not deployed yet
+- Commerce API live URL: Not deployed yet
+- MCP live URL: Not deployed yet
+- GitHub repository: https://github.com/GLikitha18/Twiggy-genie
 
 ## Project layout
 
