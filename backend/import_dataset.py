@@ -23,10 +23,12 @@ def import_dataset(db: Session) -> tuple:
         raise ValueError(f"Dishes refer to missing restaurant IDs: {', '.join(orphans)}")
     try:
         for row in restaurants:
-            db.merge(Restaurant(**row))
+            if db.get(Restaurant, row["id"]) is None:
+                db.add(Restaurant(**row))
         db.flush()
         for row in dishes:
-            db.merge(Dish(**row))
+            if db.get(Dish, row["id"]) is None:
+                db.add(Dish(**row))
         db.commit()
     except Exception:
         db.rollback()

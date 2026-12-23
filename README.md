@@ -190,28 +190,73 @@ The current recorded run is in [evals/results.json](./evals/results.json):
 
 ## Deployment and live links
 
+<<<<<<< 
 The project has been pushed to GitHub. Public deployment is not yet completed.
-
-The `render.yaml` file provides a starting blueprint for deploying the backend API and MCP server with a shared PostgreSQL database.
-
-Before deployment, configure:
-- A shared `TOKEN_SECRET`
-- PostgreSQL database URL
-- Gemini API key
-- Public API and MCP URLs
-- Vercel frontend origin
-- `VITE_API_BASE_URL` before building the frontend
-
-**Deployment configuration:**
-- Vercel project root: `frontend`
-- Build command: `npm run build`
-- Output directory: `dist`
 
 **Project links:**
 - Frontend live URL: Not deployed yet
 - Commerce API live URL: Not deployed yet
 - MCP live URL: Not deployed yet
 - GitHub repository: https://github.com/GLikitha18/Twiggy-genie
+
+## Deployment configuration
+
+The `render.yaml` file provides a starting blueprint for deploying the backend API and MCP server with a shared Render PostgreSQL database.
+
+### Render
+
+Create a Render PostgreSQL database named `twiggy-genie-db`, then apply `render.yaml`.
+
+Configure the following environment variables:
+
+| Variable | Service | Value |
+|---|---|---|
+| `DATABASE_URL` | API and MCP | Render PostgreSQL internal connection string |
+| `TOKEN_SECRET` | API and MCP | Same private random secret, at least 32 characters |
+| `GEMINI_API_KEY` | API | Your Google Gemini API key |
+| `GEMINI_MODEL` | API | `gemini-3.5-flash-lite` |
+| `CORS_ORIGINS` | API | Exact Vercel frontend origin |
+| `TOKEN_ISSUER_URL` | API and MCP | Public API URL |
+| `MCP_RESOURCE_URL` | MCP | Public MCP URL ending in `/mcp` |
+| `MCP_SERVER_URL` | API | Public MCP URL ending in `/mcp` |
+| `MCP_HOST` | MCP | `0.0.0.0` |
+
+Render automatically supplies the production `PORT`.
+
+The API health endpoint is `GET /health`. The MCP endpoint requires an API-issued bearer token.
+
+The dataset importer inserts only missing restaurant and dish IDs. It preserves existing catalog records and does not delete user or order data.
+
+### Vercel
+
+Configure the Vercel project:
+
+- Project root: `frontend`
+- Framework: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Set this environment variable:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_BASE_URL` | Your public Render API URL |
+
+Do not use localhost URLs in production. Configure `CORS_ORIGINS` with the exact Vercel frontend origin.
+
+## Project layout
+
+```text
+backend/app/       FastAPI API, models, auth, guardrails, services, simulator, agent
+backend/mcp_server.py
+backend/import_dataset.py
+frontend/src/       React UI, components, API client
+dataset/            Original competition CSV/JSON files
+evals/              Dataset-driven MCP evaluation and recorded results
+tests/              Backend integration and guardrail tests
+ARCHITECTURE.md
+```
+>>>>>>> e00bdee (Prepare Twiggy Genie for deployment)
 
 ## Project layout
 

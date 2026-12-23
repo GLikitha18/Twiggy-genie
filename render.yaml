@@ -2,15 +2,14 @@ services:
   - type: web
     name: twiggy-genie-api
     runtime: python
-    buildCommand: pip install -r backend/requirements.txt && python -m backend.import_dataset
-    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: python -m backend.import_dataset && uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: DATABASE_URL
         fromDatabase:
           name: twiggy-genie-db
           property: connectionString
-      - key: TOKEN_SECRET
-        sync: false
+      - fromGroup: twiggy-genie-shared
       - key: GEMINI_API_KEY
         sync: false
       - key: TOKEN_ISSUER_URL
@@ -19,6 +18,8 @@ services:
         value: https://twiggy-genie-mcp.onrender.com/mcp
       - key: CORS_ORIGINS
         sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
       - key: CONFIRMATION_TTL_MINUTES
         value: "5"
       - key: ORDER_STATUS_INTERVAL_SECONDS
@@ -33,8 +34,7 @@ services:
         fromDatabase:
           name: twiggy-genie-db
           property: connectionString
-      - key: TOKEN_SECRET
-        sync: false
+      - fromGroup: twiggy-genie-shared
       - key: MCP_HOST
         value: 0.0.0.0
       - key: MCP_RESOURCE_URL
@@ -45,3 +45,8 @@ databases:
   - name: twiggy-genie-db
     databaseName: twiggy_genie
     user: twiggy_genie
+envVarGroups:
+  - name: twiggy-genie-shared
+    envVars:
+      - key: TOKEN_SECRET
+        sync: false

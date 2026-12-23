@@ -79,24 +79,50 @@ def _pending_confirmation(db, user: User):
 
 
 def _explicit_approval(text: str) -> bool:
-    normalized = " ".join(text.lower().strip().split())
+    normalized = " ".join(text.lower().strip().split()).rstrip(".!?")
     return normalized in {
         "yes", "yes please", "confirm", "confirm order", "place order",
         "yes, place the order", "go ahead", "proceed", "do it",
+        "yes, place this order",
     }
 
 
 def _gemini_http_error(error: genai_errors.APIError) -> HTTPException:
-    status = error.status or error.code
+    status_value = error.status or error.code
+    status = status_value if isinstance(status_value, int) else None
     payload = getattr(error, "response_json", None) or {}
     error_body = payload.get("error", {}) if isinstance(payload, dict) else {}
     if isinstance(error_body, dict):
         upstream_message = str(error_body.get("message", "")).casefold()
         upstream_code = str(error_body.get("status", "")).casefold()
+        upstream_http_code = error_body.get("code")
     else:
         upstream_message = ""
         upstream_code = ""
+        upstream_http_code = None
+    if status is None:
+        try:
+            status = int(upstream_http_code or getattr(error, "status_code", 0) or 0)
+        except (TypeError, ValueError):
+            status = None
+    if status is None:
+        status_text = str(status_value).upper()
+        status = {
+            "UNAUTHENTICATED": 401,
+            "PERMISSION_DENIED": 403,
+            "NOT_FOUND": 404,
+            "RESOURCE_EXHAUSTED": 429,
+            "UNAVAILABLE": 503,
+            "DEADLINE_EXCEEDED": 504,
+        }.get(status_text)
+    if upstream_code == "unavailable":
+        status = 503
     upstream_message = f"{upstream_message} {getattr(error, 'message', '')}".casefold()
+    if "unavailable" in upstream_message or "unavailable" in upstream_code or "unavailable" in str(status_value).casefold():
+        return HTTPException(
+            status_code=503,
+            detail="The Gemini service is temporarily unavailable. Please try again.",
+        )
     invalid_key = (
         "api_key_invalid" in upstream_code
         or (
@@ -250,6 +276,14 @@ async def respond_to_chat(
                             tools=gemini_tools,
                         ),
                     )
+                    if response is None:
+                        return {
+                            "mode": "error",
+                            "message": "Gemini could not complete the request because the provider was temporarily unavailable or could not authenticate. Please retry.",
+                            "tool_calls": tool_trace,
+                            "order_preview": None,
+                            "order": None,
+                        }
                     candidate = response.candidates[0] if response.candidates else None
                     model_content = candidate.content if candidate else None
                     calls = [

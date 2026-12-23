@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 import uuid
 
 import jwt
+from exceptiongroup import BaseExceptionGroup
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import func
@@ -128,14 +129,24 @@ async def chat(
 ):
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise HTTPException(status_code=401, detail="A valid bearer token is required.")
-    return await respond_to_chat(
-        user,
-        credentials.credentials,
-        data.message,
-        [item.model_dump() for item in data.history],
-        data.confirm_order,
-        data.high_value_confirmed,
-    )
+    try:
+        return await respond_to_chat(
+            user,
+            credentials.credentials,
+            data.message,
+            [item.model_dump() for item in data.history],
+            data.confirm_order,
+            data.high_value_confirmed,
+        )
+    except BaseExceptionGroup as error:
+        for nested in error.exceptions:
+            if isinstance(nested, HTTPException):
+                raise nested
+            if isinstance(nested, BaseExceptionGroup):
+                for deeper in nested.exceptions:
+                    if isinstance(deeper, HTTPException):
+                        raise deeper
+        raise
 
 
 @router.get("/restaurants")

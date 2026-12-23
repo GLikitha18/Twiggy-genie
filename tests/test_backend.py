@@ -11,11 +11,11 @@ from google.genai.errors import APIError
 
 from backend.app.database import Base, SessionLocal, engine
 from backend.app.main import app
-from backend.app.models import Order, User
+from backend.app.models import Dish, Order, Restaurant, User
 from backend.import_dataset import import_dataset
 from backend.app.simulator import order_status_simulator
 from backend.app.services.catalog import search_restaurants as search_catalog
-from backend.app.agent import _gemini_http_error, _generate_gemini_response
+from backend.app.agent import _explicit_approval, _gemini_http_error, _generate_gemini_response
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,6 +183,11 @@ def test_gemini_errors_are_actionable_and_do_not_leak_upstream_details():
     assert "GEMINI_MODEL" in model_error.detail
 
 
+def test_frontend_explicit_confirmation_phrase_is_accepted():
+    assert _explicit_approval("Yes, place this order.")
+    assert not _explicit_approval("maybe later")
+
+
 def test_gemini_timeout_and_transport_errors_are_actionable():
     class FailingModels:
         def __init__(self, issue):
@@ -212,6 +217,23 @@ def test_dataset_import_is_idempotent():
     db = SessionLocal()
     try:
         assert import_dataset(db) == (120, 3000)
+        restaurant = db.get(Restaurant, "R001")
+        dish = db.get(Dish, "D0001")
+        original_name = restaurant.name
+        original_dish_name = dish.name
+        restaurant.name = "Do Not Overwrite Test Restaurant"
+        dish.name = "Do Not Overwrite Test Dish"
+        db.commit()
+
+        assert import_dataset(db) == (120, 3000)
+        db.refresh(restaurant)
+        db.refresh(dish)
+        assert restaurant.name == "Do Not Overwrite Test Restaurant"
+        assert dish.name == "Do Not Overwrite Test Dish"
+
+        restaurant.name = original_name
+        dish.name = original_dish_name
+        db.commit()
     finally:
         db.close()
 
