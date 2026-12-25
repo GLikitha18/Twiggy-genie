@@ -1,7 +1,9 @@
+
 services:
   - type: web
     name: twiggy-genie-api
     runtime: python
+    plan: free
     buildCommand: pip install -r backend/requirements.txt
     startCommand: python -m backend.import_dataset && uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
     envVars:
@@ -24,9 +26,11 @@ services:
         value: "5"
       - key: ORDER_STATUS_INTERVAL_SECONDS
         value: "30"
+
   - type: web
     name: twiggy-genie-mcp
     runtime: python
+    plan: free
     buildCommand: pip install -r backend/requirements.txt
     startCommand: python -m backend.mcp_server
     envVars:
@@ -41,10 +45,13 @@ services:
         value: https://twiggy-genie-mcp.onrender.com/mcp
       - key: TOKEN_ISSUER_URL
         value: https://twiggy-genie-api.onrender.com
+
 databases:
   - name: twiggy-genie-db
+    plan: free
     databaseName: twiggy_genie
     user: twiggy_genie
+
 envVarGroups:
   - name: twiggy-genie-shared
     envVars:
