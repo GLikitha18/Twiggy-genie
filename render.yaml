@@ -56,4 +56,4 @@ envVarGroups:
   - name: twiggy-genie-shared
     envVars:
       - key: TOKEN_SECRET
-        sync: false
+        sync: true
